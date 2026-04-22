@@ -1,20 +1,9 @@
-/* MedConnect -- Global Styles & CSS Variables
- *
- * Ce fichier est le pont entre theme.ts et Tailwind.
- * :root      -> mode clair (par défaut)
- * .dark      -> mode sombre (activé via JS ou prefers-color-scheme)
- *
- * Tailwind lit ces variables via tailwind.config.ts.
- * Tu n'as donc JAMAIS à écrire dark:bg-[#xxx] dans les composants --
- * tu écris simplement bg-background et le mode bascule automatiquement.
- */
+/* MedConnect — Global Styles & CSS Variables */
 
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
-/* -- GOOGLE FONTS -- */
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
-/* -- MODE CLAIR (défaut) -- */
+/* ─── MODE CLAIR (défaut) ───────────────────────────────────────────────────── */
 :root {
   color-scheme: light;
 
@@ -33,13 +22,12 @@
   --color-border: #E5E7EB;
   --color-border-strong: #D1D5DB;
 
-  /* Primaire -- indigo */
+  /* Primaire — indigo */
   --color-primary: #5B5BD6;
   --color-primary-hover: #4A48C4;
   --color-primary-foreground: #FFFFFF;
   --color-primary-subtle: #EEECFB;
 
-  /* Danger -- rouge SOS */
   /* Danger — rouge SOS */
   --color-danger: #EF4444;
   --color-danger-hover: #DC2626;
