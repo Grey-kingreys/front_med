@@ -1,26 +1,153 @@
+/* MedConnect -- Global Styles & CSS Variables
+ *
+ * Ce fichier est le pont entre theme.ts et Tailwind.
+ * :root      -> mode clair (par défaut)
+ * .dark      -> mode sombre (activé via JS ou prefers-color-scheme)
+ *
+ * Tailwind lit ces variables via tailwind.config.ts.
+ * Tu n'as donc JAMAIS à écrire dark:bg-[#xxx] dans les composants --
+ * tu écris simplement bg-background et le mode bascule automatiquement.
+ */
+
 @import "tailwindcss";
 
+/* -- GOOGLE FONTS -- */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* -- MODE CLAIR (défaut) -- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* Fond */
+  --color-background: #FFFFFF;
+  --color-surface: #F9FAFB;
+  --color-surface-hover: #F3F4F6;
+  --color-surface-elevated: #FFFFFF;
+
+  /* Texte */
+  --color-foreground: #111827;
+  --color-foreground-muted: #6B7280;
+  --color-foreground-faint: #9CA3AF;
+
+  /* Bordures */
+  --color-border: #E5E7EB;
+  --color-border-strong: #D1D5DB;
+
+  /* Primaire -- indigo */
+  --color-primary: #5B5BD6;
+  --color-primary-hover: #4A48C4;
+  --color-primary-foreground: #FFFFFF;
+  --color-primary-subtle: #EEECFB;
+
+  /* Danger -- rouge SOS */
+  /* Danger — rouge SOS */
+  --color-danger: #EF4444;
+  --color-danger-hover: #DC2626;
+  --color-danger-foreground: #FFFFFF;
+  --color-danger-subtle: #FEE2E2;
+
+  /* Succès — vert */
+  --color-success: #22C55E;
+  --color-success-foreground: #FFFFFF;
+  --color-success-subtle: #DCFCE7;
+
+  /* Avertissement — rose */
+  --color-warning: #F43F5E;
+  --color-warning-foreground: #FFFFFF;
+  --color-warning-subtle: #FFF1F2;
+
+  /* Navigation */
+  --color-nav-background: #FFFFFF;
+  --color-nav-border: #E5E7EB;
+  --color-nav-icon: #9CA3AF;
+  --color-nav-icon-active: #5B5BD6;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─── MODE SOMBRE ─────────────────────────────────────────────────────────── */
+.dark {
+  color-scheme: dark;
+
+  /* Fond */
+  --color-background: #0F172A;
+  --color-surface: #1E293B;
+  --color-surface-hover: #334155;
+  --color-surface-elevated: #1E293B;
+
+  /* Texte */
+  --color-foreground: #F8FAFC;
+  --color-foreground-muted: #CBD5E1;
+  --color-foreground-faint: #64748B;
+
+  /* Bordures */
+  --color-border: #334155;
+  --color-border-strong: #475569;
+
+  /* Primaire — indigo */
+  --color-primary: #6366F1;
+  --color-primary-hover: #7C3AED;
+  --color-primary-foreground: #FFFFFF;
+  --color-primary-subtle: #1E1B4B;
+
+  /* Danger — rouge SOS */
+  --color-danger: #EF4444;
+  --color-danger-hover: #DC2626;
+  --color-danger-foreground: #FFFFFF;
+  --color-danger-subtle: #7F1D1D;
+
+  /* Succès — vert */
+  --color-success: #10B981;
+  --color-success-foreground: #FFFFFF;
+  --color-success-subtle: #064E3B;
+
+  /* Avertissement — rose */
+  --color-warning: #F43F5E;
+  --color-warning-foreground: #FFFFFF;
+  --color-warning-subtle: #831843;
+
+  /* Navigation */
+  --color-nav-background: #1E293B;
+  --color-nav-border: #334155;
+  --color-nav-icon: #64748B;
+  --color-nav-icon-active: #6366F1;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ─── TYPOGRAPHIE ───────────────────────────────────────────────────────────── */
+body {
+  font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── UTILITAIRES ─────────────────────────────────────────────────────────── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 0 2rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ─── SCROLLBAR ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-strong);
 }
